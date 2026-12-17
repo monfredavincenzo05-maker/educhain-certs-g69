@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduChain Certs — Verifica Certificati</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-verifier">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>EduChain Certs</h1>
+        <p class="subtitle">Portale Pubblico di Verifica Zero-UX — Nessun account o wallet richiesto</p>
+      </div>
+      <div class="nav-group">
+        <span class="role-badge badge-verifier">Azienda / Verificatore</span>
+        <a href="emittente.html" class="nav-link">Console Emittente →</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Verifica Autenticità di un Certificato</h2>
+      </div>
+      <p class="desc">
+        Trascina il file PDF ricevuto dal candidato e inserisci il <strong>Salt</strong> fornito insieme al documento.
+        Il browser ricalcola l'hash in locale e controlla lo stato nel registro condiviso.
+      </p>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="pdfFile" accept="application/pdf" />
+        <div class="drop-icon">🔍</div>
+        <div class="drop-title">Trascina qui il PDF da verificare oppure clicca per selezionarlo</div>
+        <div class="drop-sub">Verifica istantanea lato client (GDPR-compliant).</div>
+        <div id="fileSelected" class="file-selected hidden"></div>
+      </div>
+
+      <label for="saltInput">Salt ricevuto dallo studente</label>
+      <input type="text" id="saltInput" placeholder="Es. a1b2c3d4e5f60718" />
+
+      <div class="actions">
+        <button type="button" id="btnVerify" class="btn-primary">Verifica Certificato</button>
+      </div>
+
+      <div id="hashBox" class="hash-box hidden">
+        <div class="hash-label">Hash ricalcolato in locale (SHA-256):</div>
+        <code id="hashValue" class="hash-code"></code>
+      </div>
+
+      <div id="statusBox" class="status-box status-idle">
+        In attesa di verifica. Carica il PDF, inserisci il Salt e clicca <strong>Verifica Certificato</strong>.
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

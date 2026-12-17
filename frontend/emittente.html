@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduChain Certs — Console Emittente</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-issuer">
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>EduChain Certs</h1>
+        <p class="subtitle">Area Riservata Ateneo — Emissione e Revoca Credenziali</p>
+      </div>
+      <div class="nav-group">
+        <span class="role-badge badge-issuer">Ente Emittente</span>
+        <a href="verifica.html" class="nav-link">Vai alla Verifica Pubblica →</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Gestione Certificato (PDF + Salt)</h2>
+      </div>
+      <div class="meta-bar">
+        <span><strong>Emittente attivo:</strong> <code>0xAteneoUniBA...69A1</code></span>
+        <span><strong>Archivio demo:</strong> <code>localStorage</code> sincronizzato con Verifica</span>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="pdfFile" accept="application/pdf" />
+        <div class="drop-icon">📄</div>
+        <div class="drop-title">Trascina qui il certificato PDF oppure clicca per sceglierlo</div>
+        <div class="drop-sub">L'elaborazione avviene in locale nel browser (nessun invio a server esterni).</div>
+        <div id="fileSelected" class="file-selected hidden"></div>
+      </div>
+
+      <label for="saltInput">Salt associato al certificato</label>
+      <div class="input-row">
+        <input type="text" id="saltInput" placeholder="Clicca 'Genera Salt' o inserisci un codice" />
+        <button type="button" id="btnGenSalt" class="btn-secondary">Genera Salt</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="btnIssue" class="btn-issuer">Crea / Emetti Certificato</button>
+        <button type="button" id="btnRevoke" class="btn-danger">Revoca Certificato</button>
+      </div>
+
+      <div id="hashBox" class="hash-box hidden">
+        <div class="hash-label">Salted Hash (bytes32 — SHA-256):</div>
+        <code id="hashValue" class="hash-code"></code>
+      </div>
+
+      <div id="statusBox" class="status-box status-idle">
+        Carica un PDF, genera o scrivi il Salt e clicca <strong>Crea / Emetti Certificato</strong>.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Log Eventi Emittente</h2>
+        <button type="button" id="btnClearLog" class="btn-ghost">Pulisci log</button>
+      </div>
+      <ul id="eventLog" class="log-list">
+        <li class="log-empty">Nessun evento registrato.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
